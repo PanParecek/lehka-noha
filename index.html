@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autoškola Lehká noha – Naučíme tě řídit v klidu.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-deep: #2D1B69;
+    --purple-mid: #5B3FA6;
+    --purple-light: #8B6FD4;
+    --blue-rich: #1A4FBF;
+    --blue-mid: #3B7DD8;
+    --blue-light: #6BAED6;
+    --accent: #C4A8FF;
+    --glow: #7B5CF0;
+    --white: #F8F6FF;
+    --soft: #EDE8FF;
+    --text: #1C1433;
+    --muted: #6B5E8A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 4vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(45, 27, 105, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(196, 168, 255, 0.15);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .logo-placeholder {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--purple-light), var(--blue-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    color: white;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .nav-brand span {
+    display: block;
+    font-size: 0.65rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(248,246,255,0.75);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple-mid), var(--blue-rich));
+    color: white !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 50px;
+    font-weight: 500 !important;
+    letter-spacing: 0.02em !important;
+    transition: opacity 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); color: white !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--purple-deep) 0%, #1A2980 50%, var(--blue-rich) 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 8rem 4vw 6rem;
+  }
+
+  .hero-bg-circles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero-bg-circles circle {
+    fill: none;
+    stroke: rgba(196,168,255,0.07);
+  }
+
+  .hero-mesh {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 75% 30%, rgba(91,63,166,0.5) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 70%, rgba(59,125,216,0.4) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    padding-right: 0;
+    grid-column: unset;
+  }
+
+  /* hero image panel - full width behind everything */
+  .hero-image-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-img-main {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-img-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .hero-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(28,15,80,0.92) 0%,
+      rgba(26,41,128,0.78) 45%,
+      rgba(26,79,191,0.45) 75%,
+      rgba(26,79,191,0.2) 100%
+    );
+  }
+  .hero-img-badge {
+    position: absolute;
+    bottom: 3rem;
+    right: 2rem;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(196,168,255,0.25);
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    color: var(--accent);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 3;
+  }
+  .badge-dot { opacity: 0.5; }
+
+  .hero-stats-inline {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-stats { display: none; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(196,168,255,0.12);
+    border: 1px solid rgba(196,168,255,0.3);
+    border-radius: 50px;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(248,246,255,0.72);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.8rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple-light), var(--blue-mid));
+    color: white;
+    padding: 0.95rem 2.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(91,63,166,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(91,63,166,0.55);
+  }
+
+  .btn-ghost {
+    background: rgba(248,246,255,0.08);
+    color: var(--white);
+    padding: 0.95rem 2.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.95rem;
+    border: 1px solid rgba(248,246,255,0.25);
+    transition: background 0.2s, transform 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-ghost:hover {
+    background: rgba(248,246,255,0.14);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 6vw;
+    bottom: 3rem;
+    display: flex;
+    gap: 2.5rem;
+    z-index: 2;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(196,168,255,0.7);
+    margin-top: 0.3rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(196,168,255,0.5);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+    z-index: 2;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, rgba(196,168,255,0.5), transparent);
+  }
+
+  /* ─── SECTIONS SHARED ─── */
+  section { padding: 6rem 4vw; }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--purple-mid);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    color: var(--purple-deep);
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--purple-mid);
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  /* ─── WHY ─── */
+  .why {
+    background: var(--soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .why::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,111,212,0.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+  }
+
+  .why-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.2rem;
+    border: 1px solid rgba(91,63,166,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple-mid), var(--blue-mid));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .why-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(45,27,105,0.1);
+  }
+  .why-card:hover::after { opacity: 1; }
+
+  .why-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.2rem;
+    color: var(--purple-mid);
+  }
+  .why-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+  .why-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--purple-deep);
+    margin-bottom: 0.7rem;
+  }
+  .why-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── TEAM ─── */
+  .team {
+    background: var(--purple-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .team::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 0% 50%, rgba(59,125,216,0.2) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 100% 20%, rgba(139,111,212,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .team .section-label { color: var(--accent); }
+  .team .section-title { color: var(--white); }
+  .team .section-title em { color: var(--accent); }
+  .team .section-desc { color: rgba(248,246,255,0.6); }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 900px) {
+    .team-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 580px) {
+    .team-grid { grid-template-columns: 1fr; }
+  }
+
+
+
+  .team-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.3rem;
+  }
+  .tag {
+    background: rgba(196,168,255,0.12);
+    border: 1px solid rgba(196,168,255,0.2);
+    color: var(--accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── PACKAGES ─── */
+  .packages {
+    background: white;
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    align-items: start;
+  }
+
+  .package-card {
+    border-radius: 24px;
+    padding: 2.4rem;
+    border: 1.5px solid rgba(91,63,166,0.1);
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
+  }
+  .package-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(45,27,105,0.12);
+  }
+
+  .package-card.featured {
+    background: linear-gradient(155deg, var(--purple-deep) 0%, #1A3A8F 100%);
+    border-color: transparent;
+    box-shadow: 0 20px 60px rgba(45,27,105,0.35);
+  }
+  .package-card.featured:hover {
+    box-shadow: 0 30px 80px rgba(45,27,105,0.45);
+  }
+
+  .package-badge {
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, var(--purple-light), var(--blue-mid));
+    color: white;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 1.1rem;
+    border-radius: 50px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .package-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 1rem;
+    color: var(--purple-light);
+  }
+  .featured .package-icon { color: var(--accent); }
+  .package-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .package-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--purple-deep);
+    margin-bottom: 0.3rem;
+  }
+  .featured .package-name { color: var(--white); }
+
+  .package-time {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    margin-bottom: 1.2rem;
+  }
+  .featured .package-time { color: var(--accent); }
+
+  .package-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--purple-deep);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .featured .package-price { color: var(--white); }
+
+  .package-price-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .featured .package-price-note { color: rgba(248,246,255,0.55); }
+
+  .package-divider {
+    height: 1px;
+    background: rgba(91,63,166,0.1);
+    margin-bottom: 1.5rem;
+  }
+  .featured .package-divider { background: rgba(248,246,255,0.12); }
+
+  .package-includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.8rem;
+  }
+  .package-includes li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .featured .package-includes li { color: rgba(248,246,255,0.72); }
+  .package-includes li::before {
+    content: '✓';
+    color: var(--purple-light);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .featured .package-includes li::before { color: var(--accent); }
+
+  .package-btn {
+    display: block;
+    text-align: center;
+    padding: 0.9rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .package-btn-outline {
+    border: 1.5px solid rgba(91,63,166,0.25);
+    color: var(--purple-mid);
+  }
+  .package-btn-outline:hover {
+    background: var(--soft);
+    transform: translateY(-1px);
+  }
+  .package-btn-filled {
+    background: linear-gradient(135deg, var(--purple-light), var(--blue-mid));
+    color: white;
+    box-shadow: 0 8px 24px rgba(91,63,166,0.4);
+  }
+  .package-btn-filled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(91,63,166,0.55);
+  }
+
+  /* ─── CONDI ─── */
+  /* ─── GIFT STRIP ─── */
+  .gift-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+    overflow: hidden;
+  }
+
+  .gift-strip-img {
+    position: relative;
+    overflow: hidden;
+  }
+  .gift-strip-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .gift-strip:hover .gift-strip-img img {
+    transform: scale(1.04);
+  }
+  .gift-strip-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      transparent 60%,
+      rgba(28,15,80,0.7) 100%
+    );
+  }
+
+  .gift-strip-content {
+    background: linear-gradient(150deg, var(--purple-deep) 0%, #1a2f8f 100%);
+    padding: 4rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .gift-strip-content::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,168,255,0.1), transparent 70%);
+    pointer-events: none;
+  }
+
+  .gift-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .gift-strip-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+    color: var(--white);
+    line-height: 1.2;
+    margin: 0;
+  }
+  .gift-strip-content h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .gift-strip-content p {
+    color: rgba(248,246,255,0.65);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 420px;
+  }
+
+  .gift-price {
+    margin: 0.4rem 0;
+  }
+  .gift-price-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+  }
+
+  @media (max-width: 800px) {
+    .gift-strip { grid-template-columns: 1fr; }
+    .gift-strip-img { min-height: 280px; }
+    .gift-strip-content { padding: 3rem 2rem; }
+  }
+
+
+  /* ─── PROCESS ─── */
+  .process {
+    background: var(--soft);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    max-width: 1100px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple-light), var(--blue-mid));
+    z-index: 0;
+  }
+
+  .step {
+    text-align: center;
+    padding: 0 1.5rem 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-mid), var(--blue-rich));
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.3rem;
+    box-shadow: 0 8px 24px rgba(45,27,105,0.25);
+  }
+
+  .step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--purple-deep);
+    margin-bottom: 0.5rem;
+  }
+  .step p {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── FAQ ─── */
+  .faq {
+    background: white;
+  }
+
+  .faq-list {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(91,63,166,0.1);
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 1.4rem 0;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--purple-deep);
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .faq-question:hover { color: var(--purple-mid); }
+
+  .faq-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--soft);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    color: var(--purple-mid);
+    transition: background 0.2s, transform 0.3s;
+  }
+  .faq-item.open .faq-icon {
+    background: var(--purple-mid);
+    color: white;
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease;
+  }
+  .faq-answer-inner {
+    padding-bottom: 1.3rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ─── PRICES INFO ─── */
+  .fees {
+    background: var(--soft);
+  }
+
+  .fees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 860px;
+  }
+
+  .fees-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(91,63,166,0.08);
+  }
+  .fees-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--purple-deep);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(91,63,166,0.1);
+  }
+
+  .fees-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    font-size: 0.88rem;
+    border-bottom: 1px dashed rgba(91,63,166,0.07);
+    gap: 1rem;
+  }
+  .fees-row:last-child { border-bottom: none; }
+  .fees-row span:first-child { color: var(--muted); }
+  .fees-row .fee-val {
+    font-weight: 500;
+    color: var(--purple-deep);
+    white-space: nowrap;
+  }
+  .fee-free {
+    color: #2E9C6A !important;
+    font-weight: 600 !important;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    background: linear-gradient(160deg, var(--purple-deep) 0%, #1A2980 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 80% 40%, rgba(59,125,216,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact .section-label { color: var(--accent); }
+  .contact .section-title { color: var(--white); }
+  .contact .section-title em { color: var(--accent); }
+  .contact .section-desc { color: rgba(248,246,255,0.6); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1000px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 720px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  .contact-ways {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(248,246,255,0.75);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--accent); }
+
+  .contact-icon-box {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(196,168,255,0.1);
+    border: 1px solid rgba(196,168,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .contact-icon-box svg {
+    width: 18px; height: 18px;
+  }
+
+  .inline-icon {
+    width: 17px; height: 17px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.35rem;
+    margin-top: -2px;
+    color: var(--purple-mid);
+  }
+
+  /* FORM */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .form-field label {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(196,168,255,0.7);
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(196,168,255,0.2);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder { color: rgba(248,246,255,0.3); }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-color: rgba(196,168,255,0.55);
+    background: rgba(255,255,255,0.09);
+  }
+  .form-field select option { background: var(--purple-deep); color: white; }
+  .form-field textarea { resize: none; min-height: 90px; }
+
+  .form-submit {
+    background: linear-gradient(135deg, var(--purple-light), var(--blue-mid));
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(91,63,166,0.4);
+    align-self: flex-start;
+  }
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(91,63,166,0.55);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #1a0f40;
+    padding: 2.5rem 4vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid rgba(196,168,255,0.1);
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    color: rgba(248,246,255,0.5);
+    font-size: 1rem;
+  }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(248,246,255,0.3);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(6px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero { padding: 7rem 4vw 5rem; }
+    .hero-content { max-width: 100%; }
+    .hero-stats-inline { margin-top: 2rem; }
+    .process-steps::before { display: none; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .condi-price { text-align: left; }
+  }
+
+  @media (max-width: 620px) {
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+  }
+
+  /* ─── TEAM CARDS WITH PHOTOS ─── */
+  .team-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(196,168,255,0.15);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s, background 0.3s;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .team-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .team-photo-wrap {
+    position: relative;
+    width: 220px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .team-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+  .team-card:hover .team-photo { transform: scale(1.04); }
+
+  .team-photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 55%, rgba(20,10,65,0.55) 100%);
+    z-index: 1;
+  }
+
+  .team-card-body {
+    padding: 2rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+  }
+  .team-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .team-card-body .team-role {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.1rem;
+  }
+  .team-card-body p {
+    font-size: 0.91rem;
+    color: rgba(248,246,255,0.65);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  @media (max-width: 1100px) {
+    .team-photo-wrap { width: 180px; }
+  }
+  @media (max-width: 800px) {
+    .team-card { flex-direction: column; }
+    .team-photo-wrap { width: 100%; height: 260px; }
+    .team-photo { position: absolute; }
+    .team-photo-overlay {
+      background: linear-gradient(to bottom, transparent 55%, rgba(20,10,65,0.65) 100%);
+    }
+  }
+
+  /* ─── PHOTOSTRIP ─── */
+  .photostrip {
+    background: var(--soft);
+    padding: 6rem 0;
+  }
+
+  .photostrip .section-header {
+    padding: 0 4vw;
+  }
+
+  .photostrip-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: 260px 260px;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 3rem;
+    padding: 0 4vw;
+    box-sizing: border-box;
+  }
+
+  .ps-item {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .ps-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+  .ps-item:hover img { transform: scale(1.06); }
+  .ps-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(45,27,105,0.72) 0%, transparent 55%);
+    transition: opacity 0.3s;
+  }
+  .ps-item:hover::after { opacity: 0.75; }
+
+  .ps-label {
+    position: absolute;
+    bottom: 1rem;
+    left: 1.2rem;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .ps-item:hover .ps-label { opacity: 1; transform: translateY(0); }
+
+  .ps-tall { grid-row: span 2; }
+  .ps-wide { grid-column: span 2; }
+
+  @media (max-width: 700px) {
+    .photostrip-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 180px 180px 180px;
+    }
+    .ps-tall { grid-row: span 1; }
+    .ps-wide { grid-column: span 2; }
+    .ps-label { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-placeholder">L</div>
+    <div class="nav-brand">
+      Lehká noha
+      <span>Autoškola Stejskal</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#proc">Proč my</a></li>
+    <li><a href="#tym">Tým</a></li>
+    <li><a href="#balicky">Balíčky</a></li>
+    <li><a href="#postup">Jak to jde</a></li>
+    <li><a href="#kontakt" class="nav-cta">Přihlásit se</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circles">
+    <svg width="100%" height="100%" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="1000" cy="150" r="300" stroke-width="1"/>
+      <circle cx="1000" cy="150" r="200" stroke-width="1"/>
+      <circle cx="1000" cy="150" r="420" stroke-width="0.5"/>
+      <circle cx="100" cy="600" r="250" stroke-width="0.7"/>
+    </svg>
+  </div>
+  <div class="hero-mesh"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2.5-3h9L17 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/><path d="M9.5 7h5"/></svg> Autoškola Brno</div>
+    <h1>Naučíme tě řídit<br><em>v klidu.</em></h1>
+    <p class="hero-sub">Ať jsi holka, kluk, student nebo si chceš jen oprášit řidičák — jsme tu pro tebe. Zkušený instruktor s 40 lety praxe a instruktorka se ženským pohledem.</p>
+    <div class="hero-buttons">
+      <a href="#kontakt" class="btn-primary">Začít hned</a>
+      <a href="#balicky" class="btn-ghost">Zobrazit balíčky</a>
+    </div>
+    <div class="hero-stats-inline">
+      <div class="stat">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">let praxe</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">spokojených žáků</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6M+</div>
+        <div class="stat-label">km za volantem</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image-panel">
+    <div class="hero-img-main">
+      <svg viewBox="0 0 900 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">
+        <defs>
+          <linearGradient id="hBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d0828"/><stop offset="100%" stop-color="#1a2a6c"/></linearGradient>
+          <linearGradient id="hSky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3b7dd8" stop-opacity="0.7"/><stop offset="100%" stop-color="#1a1060" stop-opacity="0.9"/></linearGradient>
+          <linearGradient id="hDash" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0e0830"/><stop offset="100%" stop-color="#1a1a5a"/></linearGradient>
+          <linearGradient id="hWheel" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a1040"/><stop offset="100%" stop-color="#0a0820"/></linearGradient>
+          <linearGradient id="hSeat" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#18104a"/><stop offset="100%" stop-color="#22185a"/></linearGradient>
+          <radialGradient id="hGlow" cx="50%" cy="50%"><stop offset="0%" stop-color="rgba(123,92,240,0.3)"/><stop offset="100%" stop-color="rgba(123,92,240,0)"/></radialGradient>
+          <radialGradient id="hDashGlow" cx="50%" cy="30%"><stop offset="0%" stop-color="rgba(196,168,255,0.15)"/><stop offset="100%" stop-color="rgba(196,168,255,0)"/></radialGradient>
+          <filter id="hBlur"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="hBlur2"><feGaussianBlur stdDeviation="12"/></filter>
+          <clipPath id="windshield"><path d="M120 0 L780 0 L780 520 Q700 480 450 460 Q200 475 120 520 Z"/></clipPath>
+        </defs>
+
+        <!-- Main background -->
+        <rect width="900" height="1000" fill="url(#hBg)"/>
+
+        <!-- Windshield view — sky + road -->
+        <g clip-path="url(#windshield)">
+          <!-- Sky -->
+          <rect width="900" height="520" fill="url(#hSky)"/>
+          <!-- Sunset/city glow on horizon -->
+          <ellipse cx="450" cy="340" rx="320" ry="80" fill="rgba(59,125,216,0.2)" filter="url(#hBlur2)"/>
+          <ellipse cx="450" cy="360" rx="180" ry="40" fill="rgba(196,168,255,0.12)" filter="url(#hBlur)"/>
+          <!-- Road -->
+          <polygon points="0,520 900,520 640,330 260,330" fill="#0e0828" opacity="0.95"/>
+          <!-- Road lanes -->
+          <polygon points="420,520 480,520 470,330 430,330" fill="rgba(255,230,80,0.15)"/>
+          <!-- Lane markers -->
+          <rect x="443" y="340" width="14" height="30" rx="3" fill="rgba(255,230,80,0.5)"/>
+          <rect x="443" y="385" width="14" height="30" rx="3" fill="rgba(255,230,80,0.5)"/>
+          <rect x="443" y="430" width="14" height="30" rx="3" fill="rgba(255,230,80,0.5)"/>
+          <rect x="443" y="475" width="14" height="35" rx="3" fill="rgba(255,230,80,0.5)"/>
+          <!-- Oncoming car lights -->
+          <ellipse cx="340" cy="335" rx="10" ry="5" fill="rgba(240,240,200,0.7)"/>
+          <ellipse cx="370" cy="335" rx="10" ry="5" fill="rgba(240,240,200,0.7)"/>
+          <ellipse cx="340" cy="335" rx="5" ry="3" fill="white" opacity="0.9"/>
+          <ellipse cx="370" cy="335" rx="5" ry="3" fill="white" opacity="0.9"/>
+          <!-- Trees / city silhouette -->
+          <rect x="0" y="270" width="180" height="60" rx="0" fill="#0a0620" opacity="0.7"/>
+          <rect x="720" y="260" width="180" height="70" rx="0" fill="#0a0620" opacity="0.7"/>
+          <!-- Building lights left -->
+          <rect x="20" y="275" width="6" height="8" rx="1" fill="rgba(255,220,100,0.6)"/>
+          <rect x="40" y="268" width="6" height="8" rx="1" fill="rgba(255,220,100,0.4)"/>
+          <rect x="70" y="280" width="6" height="6" rx="1" fill="rgba(200,180,255,0.5)"/>
+          <rect x="100" y="272" width="6" height="8" rx="1" fill="rgba(255,220,100,0.5)"/>
+          <rect x="140" y="278" width="6" height="6" rx="1" fill="rgba(200,180,255,0.4)"/>
+          <!-- Building lights right -->
+          <rect x="740" y="268" width="6" height="8" rx="1" fill="rgba(255,220,100,0.5)"/>
+          <rect x="768" y="275" width="6" height="6" rx="1" fill="rgba(200,180,255,0.4)"/>
+          <rect x="800" y="263" width="6" height="8" rx="1" fill="rgba(255,220,100,0.6)"/>
+          <rect x="840" y="272" width="6" height="6" rx="1" fill="rgba(200,180,255,0.5)"/>
+          <rect x="870" y="280" width="6" height="8" rx="1" fill="rgba(255,220,100,0.4)"/>
+          <!-- Stars -->
+          <circle cx="150" cy="80" r="1.5" fill="white" opacity="0.7"/>
+          <circle cx="320" cy="50" r="1" fill="white" opacity="0.8"/>
+          <circle cx="500" cy="30" r="2" fill="white" opacity="0.5"/>
+          <circle cx="660" cy="70" r="1.5" fill="white" opacity="0.7"/>
+          <circle cx="800" cy="40" r="1" fill="white" opacity="0.6"/>
+          <circle cx="250" cy="100" r="1" fill="white" opacity="0.5"/>
+          <circle cx="720" cy="110" r="1" fill="white" opacity="0.6"/>
+        </g>
+
+        <!-- A-pillars (windshield frame) -->
+        <path d="M0 0 L120 0 L120 520 Q100 500 0 480 Z" fill="#08051e"/>
+        <path d="M900 0 L780 0 L780 520 Q800 500 900 480 Z" fill="#08051e"/>
+
+        <!-- Dashboard -->
+        <path d="M0 520 Q450 480 900 520 L900 1000 L0 1000 Z" fill="url(#hDash)"/>
+        <path d="M0 518 Q450 478 900 518" stroke="rgba(196,168,255,0.1)" stroke-width="2" fill="none"/>
+        <!-- Dashboard surface glow -->
+        <ellipse cx="450" cy="540" rx="350" ry="60" fill="url(#hDashGlow)"/>
+
+        <!-- Instrument cluster -->
+        <ellipse cx="310" cy="570" rx="90" ry="30" fill="rgba(20,10,50,0.8)"/>
+        <circle cx="285" cy="565" r="28" fill="rgba(15,8,40,0.95)" stroke="rgba(196,168,255,0.2)" stroke-width="1.5"/>
+        <circle cx="340" cy="562" r="22" fill="rgba(15,8,40,0.95)" stroke="rgba(196,168,255,0.15)" stroke-width="1.5"/>
+        <!-- Speedo needle -->
+        <line x1="285" y1="565" x2="295" y2="548" stroke="rgba(255,80,60,0.9)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="285" cy="565" r="4" fill="rgba(196,168,255,0.4)"/>
+        <text x="285" y="578" text-anchor="middle" fill="rgba(196,168,255,0.5)" font-size="8" font-family="sans-serif">km/h</text>
+        <!-- RPM -->
+        <line x1="340" y1="562" x2="348" y2="548" stroke="rgba(255,80,60,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="340" cy="562" r="3" fill="rgba(196,168,255,0.3)"/>
+
+        <!-- Center display -->
+        <rect x="370" y="545" width="160" height="90" rx="10" fill="rgba(10,6,30,0.95)" stroke="rgba(196,168,255,0.12)" stroke-width="1"/>
+        <rect x="378" y="552" width="144" height="76" rx="7" fill="rgba(5,3,20,0.98)"/>
+        <!-- Nav map on screen -->
+        <line x1="390" y1="590" x2="510" y2="590" stroke="rgba(59,125,216,0.3)" stroke-width="1"/>
+        <line x1="450" y1="558" x2="450" y2="622" stroke="rgba(59,125,216,0.3)" stroke-width="1"/>
+        <path d="M400 600 Q420 575 440 590 Q460 605 480 580 Q495 565 508 572" fill="none" stroke="rgba(123,92,240,0.7)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="440" cy="590" r="5" fill="rgba(196,168,255,0.8)"/>
+        <text x="450" y="630" text-anchor="middle" fill="rgba(100,160,255,0.7)" font-size="9" font-family="monospace">Brno</text>
+
+        <!-- AC vents -->
+        <ellipse cx="170" cy="555" rx="22" ry="14" fill="rgba(20,10,50,0.8)" stroke="rgba(196,168,255,0.1)" stroke-width="1"/>
+        <line x1="152" y1="555" x2="188" y2="555" stroke="rgba(196,168,255,0.15)" stroke-width="1"/>
+        <line x1="160" y1="548" x2="160" y2="562" stroke="rgba(196,168,255,0.1)" stroke-width="1"/>
+        <line x1="170" y1="546" x2="170" y2="564" stroke="rgba(196,168,255,0.1)" stroke-width="1"/>
+        <line x1="180" y1="548" x2="180" y2="562" stroke="rgba(196,168,255,0.1)" stroke-width="1"/>
+        <ellipse cx="730" cy="555" rx="22" ry="14" fill="rgba(20,10,50,0.8)" stroke="rgba(196,168,255,0.1)" stroke-width="1"/>
+        <line x1="712" y1="555" x2="748" y2="555" stroke="rgba(196,168,255,0.15)" stroke-width="1"/>
+        <line x1="720" y1="548" x2="720" y2="562" stroke="rgba(196,168,255,0.1)" stroke-width="1"/>
+        <line x1="730" y1="546" x2="730" y2="564" stroke="rgba(196,168,255,0.1)" stroke-width="1"/>
+        <line x1="740" y1="548" x2="740" y2="562" stroke="rgba(196,168,255,0.1)" stroke-width="1"/>
+
+        <!-- Steering wheel -->
+        <g transform="translate(310, 760)">
+          <circle cx="0" cy="0" r="115" fill="none" stroke="url(#hWheel)" stroke-width="22"/>
+          <circle cx="0" cy="0" r="115" fill="none" stroke="rgba(80,60,160,0.4)" stroke-width="1.5"/>
+          <!-- Spokes -->
+          <line x1="0" y1="-93" x2="0" y2="-28" stroke="#1a1040" stroke-width="18" stroke-linecap="round"/>
+          <line x1="0" y1="93" x2="0" y2="28" stroke="#1a1040" stroke-width="18" stroke-linecap="round"/>
+          <line x1="-93" y1="0" x2="-28" y2="0" stroke="#1a1040" stroke-width="18" stroke-linecap="round"/>
+          <line x1="93" y1="0" x2="28" y2="0" stroke="#1a1040" stroke-width="18" stroke-linecap="round"/>
+          <!-- Hub -->
+          <circle cx="0" cy="0" r="28" fill="#120d38" stroke="rgba(196,168,255,0.25)" stroke-width="2"/>
+          <circle cx="0" cy="0" r="14" fill="rgba(196,168,255,0.12)"/>
+          <!-- Rim top highlight -->
+          <path d="M-80 -80 A110 110 0 0 1 80 -80" fill="none" stroke="rgba(196,168,255,0.2)" stroke-width="4" stroke-linecap="round"/>
+          <!-- Rim bottom -->
+          <path d="M-80 80 A110 110 0 0 0 80 80" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Gearshift -->
+        <path d="M560 700 Q570 660 575 630 L585 630 Q590 660 600 700 L600 780 Q590 790 575 790 Q560 790 560 780 Z" fill="#120d38" stroke="rgba(196,168,255,0.15)" stroke-width="1" rx="6"/>
+        <ellipse cx="580" cy="628" rx="20" ry="16" fill="#1a1050" stroke="rgba(196,168,255,0.3)" stroke-width="1.5"/>
+        <ellipse cx="580" cy="626" rx="12" ry="10" fill="rgba(196,168,255,0.1)"/>
+
+        <!-- Seat -->
+        <path d="M620 1000 L630 700 Q650 660 700 655 Q750 655 760 700 L780 1000 Z" fill="url(#hSeat)"/>
+        <path d="M625 750 Q700 730 775 750 L778 770 Q700 752 622 770 Z" fill="rgba(255,255,255,0.03)"/>
+
+        <!-- Ambient purple glow from dash -->
+        <ellipse cx="450" cy="530" rx="250" ry="50" fill="rgba(123,92,240,0.08)" filter="url(#hBlur)"/>
+      </svg>
+      <div class="hero-img-overlay"></div>
+    </div>
+    <div class="hero-img-badge">
+      <span>Brno</span>
+      <span class="badge-dot">·</span>
+      <span>od 1984</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">dolů</div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="proc">
+  <div class="section-header reveal">
+    <p class="section-label">Proč Lehká noha</p>
+    <h2 class="section-title">Řízení, které tě <em>provede,</em><br>ne vystraší.</h2>
+    <p class="section-desc">Věříme, že řídit se naučíš lépe v klidu a s respektem. Tak to tu děláme od začátku.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><path d="M17 11c1.5.5 3 1.8 3 4"/></svg></div>
+      <h3>Instruktorka pro holky a ženy</h3>
+      <p>Míša chápe, co prožíváš za volantem. Stejný pohled, stejné starosti — a o to cennější rady.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <h3>40 let zkušeností</h3>
+      <p>Petr naučil řídit tisíce žáků — možná i tvoje rodiče. Klid, respekt a praxe z každé jízdy.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M1 20c0-3.3 3-6 8-6"/><path d="M23 20c0-3.3-3-6-8-6"/><path d="M9 14c1-.3 2-.4 3-.4s2 .1 3 .4"/></svg></div>
+      <h3>Studentské skupinky</h3>
+      <p>Domluvte se s kamarády ze školy a jezděte spolu. Sleva 1 000 Kč pro každého a vzájemné zaskakování.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <h3>Individuální přístup</h3>
+      <p>Každý se učí jinak. Tempo, styl, instrukce — vše nastavíme na míru právě tobě.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="tym">
+  <div class="section-header reveal">
+    <p class="section-label">Náš tým</p>
+    <h2 class="section-title">Dva instruktoři,<br><em>jeden cíl.</em></h2>
+    <p class="section-desc">Můžeš jet jen s jedním, nebo si jízdy proložit a získat benefit obou pohledů.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=85&fit=crop&crop=faces" alt="Petr Stejskal – instruktor" class="team-photo">
+        <div class="team-photo-overlay"></div>
+      </div>
+      <div class="team-card-body">
+        <h3>Petr Stejskal</h3>
+        <p class="team-role">Instruktor · 40 let praxe</p>
+        <p>Dlouholetý instruktor s praxí A, B, C, E, T. Víc než polovinu kariéry věnoval studentům středních a vysokých škol. Klid a respekt přinesl do autoškoly dávno předtím, než to bylo módní.</p>
+        <div class="team-tags">
+          <span class="tag">A · B · C · E · T</span>
+          <span class="tag">Školní skupinky</span>
+          <span class="tag">Studenti</span>
+        </div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-photo-wrap">
+        <img src="data:image/jpeg;base64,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" alt="Míša Novosadová – instruktorka" class="team-photo">
+        <div class="team-photo-overlay"></div>
+      </div>
+      <div class="team-card-body">
+        <h3>Míša Novosadová</h3>
+        <p class="team-role">Instruktorka · B · A · C · T</p>
+        <p>Dcera Petra, do školky jezdila autoškolou, zpátky na motorce. Za sebou má miliony kilometrů a spoustu žákyň, pro které je přirozenější učit se řídit s ženou.</p>
+        <div class="team-tags">
+          <span class="tag">Skupiny B</span>
+          <span class="tag">Holky a ženy</span>
+          <span class="tag">6M+ km</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="balicky">
+  <div class="section-header reveal">
+    <p class="section-label">Balíčky a ceny</p>
+    <h2 class="section-title">Vyber si <em>svůj rytmus.</em></h2>
+    <p class="section-desc">Ceny zahrnují praktické jízdy, teorii i první zkoušku. Bez skrytých poplatků.</p>
+  </div>
+  <div class="packages-grid">
+
+    <div class="package-card reveal">
+      <div class="package-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="package-name">Řidičák ve chvilce</div>
+      <div class="package-time">Do 1 měsíce</div>
+      <div class="package-price">25 000</div>
+      <div class="package-price-note">Kč · vč. první zkoušky</div>
+      <div class="package-divider"></div>
+      <ul class="package-includes">
+        <li>Expres tempo — až 4× za týden</li>
+        <li>Praktické jízdy</li>
+        <li>Teorie</li>
+        <li>1. zkouška zdarma</li>
+      </ul>
+      <a href="#kontakt" class="package-btn package-btn-outline">Chci tento balíček</a>
+    </div>
+
+    <div class="package-card featured reveal">
+      <div class="package-badge">✨ Nejoblíbenější</div>
+      <div class="package-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10"/><path d="M12 8v4l3 3"/><circle cx="19" cy="19" r="3"/><path d="M22 22l-1.5-1.5"/></svg></div>
+      <div class="package-name">Klasický</div>
+      <div class="package-time">Do 3 měsíců</div>
+      <div class="package-price">22 000</div>
+      <div class="package-price-note">Kč · vč. první zkoušky</div>
+      <div class="package-divider"></div>
+      <ul class="package-includes">
+        <li>Tempo přizpůsobené tobě</li>
+        <li>Pravidelné lekce (2–3 měsíce)</li>
+        <li>Praktické jízdy</li>
+        <li>Teorie</li>
+        <li>1. zkouška zdarma</li>
+      </ul>
+      <a href="#kontakt" class="package-btn package-btn-filled">Přihlásit se</a>
+    </div>
+
+    <div class="package-card reveal">
+      <div class="package-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="package-name">Studentská skupinka</div>
+      <div class="package-time">4–5 lidí · sleva 1 000 Kč</div>
+      <div class="package-price">21 000</div>
+      <div class="package-price-note">Kč/osoba · ušetříš 1 000 Kč</div>
+      <div class="package-divider"></div>
+      <ul class="package-includes">
+        <li>Spolužáci nebo kamarádi z jedné školy</li>
+        <li>Vzájemné zaskakování na lekcích</li>
+        <li>Bez poplatku za omluvu v rámci skupiny</li>
+        <li>Praktické jízdy · Teorie · 1. zkouška</li>
+      </ul>
+      <a href="#kontakt" class="package-btn package-btn-outline">Dát skupinku dohromady</a>
+    </div>
+
+    <div class="package-card reveal">
+      <div class="package-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+      <div class="package-name">Kondiční jízdy</div>
+      <div class="package-time">Jednotlivci i firmy</div>
+      <div class="package-price">1 600</div>
+      <div class="package-price-note">Kč / 90 minut</div>
+      <div class="package-divider"></div>
+      <ul class="package-includes">
+        <li>Oprášení po delší pauze</li>
+        <li>Zvýšení jistoty za volantem</li>
+        <li>Pro jednotlivce i firemní klientelu</li>
+        <li>Flexibilní termíny dle dohody</li>
+      </ul>
+      <a href="#kontakt" class="package-btn package-btn-outline">Objednat jízdu</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- GIFT VOUCHER STRIP -->
+<div class="gift-strip reveal">
+  <div class="gift-strip-img">
+    <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=85&fit=crop&crop=center" alt="Dárkový poukaz">
+    <div class="gift-strip-img-overlay"></div>
+  </div>
+  <div class="gift-strip-content">
+    <div class="gift-eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      Dárkový poukaz
+    </div>
+    <h2>Daruj možnost<br><em>samostatně řídit.</em></h2>
+    <p>Nejlepší dárek pro někoho, kdo to s řidičákem myslí vážně. Poukaz lze uplatnit na libovolný balíček nebo kondiční jízdy. Cena i obsah dle dohody.</p>
+    <div class="gift-price">
+      <span class="gift-price-val">Cena dle domluvy</span>
+    </div>
+    <a href="#kontakt" class="btn-primary">Chci poukaz</a>
+  </div>
+</div>
+
+<!-- FEES -->
+<section class="fees" id="poplatky">
+  <div class="section-header reveal">
+    <p class="section-label">Poplatky</p>
+    <h2 class="section-title">Co platíš <em>kde.</em></h2>
+    <p class="section-desc">Přehled všech poplatků — autoškole i magistrátu.</p>
+  </div>
+  <div class="fees-grid">
+    <div class="fees-card reveal">
+      <h3><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h.01M11 8h6"/></svg> Magistrát (na pokladně)</h3>
+      <div class="fees-row"><span>1. zkouška (celá)</span><span class="fee-val">700 Kč</span></div>
+      <div class="fees-row"><span>Opravná zkouška — testy</span><span class="fee-val">100 Kč</span></div>
+      <div class="fees-row"><span>Opravná zkouška — jízdy</span><span class="fee-val">400 Kč</span></div>
+    </div>
+    <div class="fees-card reveal">
+      <h3><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Autoškola</h3>
+      <div class="fees-row"><span>1. zkouška kompletní</span><span class="fee-val fee-free">ZDARMA</span></div>
+      <div class="fees-row"><span>Opravná zkouška z testů</span><span class="fee-val fee-free">ZDARMA</span></div>
+      <div class="fees-row"><span>Opravná zkouška z jízdy</span><span class="fee-val">400 Kč</span></div>
+      <div class="fees-row"><span>Neomluvenou hodinu (méně než 24 h)</span><span class="fee-val">800 Kč</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="postup">
+  <div class="section-header reveal">
+    <p class="section-label">Jak to jde</p>
+    <h2 class="section-title">Od přihlášení<br><em>k řidičáku.</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <h4>Přihlásíš se</h4>
+      <p>Vyplníš formulář níže nebo nás kontaktuješ přímo.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <h4>Lékař &amp; záloha</h4>
+      <p>Potvrdíš přihlášku u lékaře, zaplatíš zálohu.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <h4>První lekce</h4>
+      <p>Domluvíme harmonogram a vyrazíme na první jízdu.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <h4>Jezdíš &amp; učíš se</h4>
+      <p>Pravidelné jízdy + samostudium teorie na portálu.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">5</div>
+      <h4>Zkoušky</h4>
+      <p>3 pokusy na teorii i jízdy. My tě připravíme naplno.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<section class="photostrip">
+  <div class="section-header reveal">
+    <p class="section-label">Jak to u nás vypadá</p>
+    <h2 class="section-title">Za volantem<br><em>od první jízdy.</em></h2>
+  </div>
+  <div class="photostrip-grid reveal">
+
+    <div class="ps-item ps-tall">
+      <svg viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;"><defs><linearGradient id="pg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a1060"/><stop offset="100%" stop-color="#2d3a8f"/></linearGradient><linearGradient id="road1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0e0830"/><stop offset="100%" stop-color="#1a1255"/></linearGradient></defs>
+        <rect width="500" height="520" fill="url(#pg1)"/>
+        <!-- Night road perspective -->
+        <polygon points="250,180 50,520 450,520" fill="url(#road1)" opacity="0.9"/>
+        <!-- Road markings -->
+        <rect x="240" y="200" width="20" height="50" rx="4" fill="rgba(255,220,80,0.6)"/>
+        <rect x="240" y="280" width="20" height="50" rx="4" fill="rgba(255,220,80,0.6)"/>
+        <rect x="240" y="360" width="20" height="50" rx="4" fill="rgba(255,220,80,0.6)"/>
+        <rect x="240" y="440" width="20" height="50" rx="4" fill="rgba(255,220,80,0.6)"/>
+        <!-- Headlights glow -->
+        <ellipse cx="250" cy="185" rx="120" ry="60" fill="rgba(200,210,255,0.12)"/>
+        <ellipse cx="250" cy="185" rx="60" ry="30" fill="rgba(200,210,255,0.15)"/>
+        <!-- Car silhouette -->
+        <path d="M160 380 Q200 310 250 295 Q300 310 340 380 L340 430 L160 430 Z" fill="#0d0828"/>
+        <path d="M185 378 Q220 325 250 315 Q280 325 315 378" fill="#1a1050" opacity="0.9"/>
+        <!-- Headlights -->
+        <ellipse cx="180" cy="398" rx="16" ry="10" fill="rgba(240,240,200,0.9)"/>
+        <ellipse cx="320" cy="398" rx="16" ry="10" fill="rgba(240,240,200,0.9)"/>
+        <ellipse cx="180" cy="398" rx="8" ry="5" fill="white" opacity="0.95"/>
+        <ellipse cx="320" cy="398" rx="8" ry="5" fill="white" opacity="0.95"/>
+        <!-- Stars -->
+        <circle cx="80" cy="60" r="1.5" fill="white" opacity="0.8"/><circle cx="150" cy="30" r="1" fill="white" opacity="0.7"/><circle cx="340" cy="50" r="2" fill="white" opacity="0.6"/><circle cx="420" cy="90" r="1.5" fill="white" opacity="0.8"/><circle cx="60" cy="130" r="1" fill="white" opacity="0.5"/><circle cx="390" cy="140" r="1" fill="white" opacity="0.7"/><circle cx="200" cy="70" r="1" fill="white" opacity="0.6"/><circle cx="460" cy="40" r="1.5" fill="white" opacity="0.7"/>
+      </svg>
+      <div class="ps-label">Praktické jízdy</div>
+    </div>
+
+    <div class="ps-item">
+      <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;"><defs><linearGradient id="pg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2d1b69"/><stop offset="100%" stop-color="#1a4fbf"/></linearGradient><linearGradient id="sk2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f5c5a0"/><stop offset="100%" stop-color="#e8a882"/></linearGradient></defs>
+        <rect width="400" height="260" fill="url(#pg2)"/>
+        <!-- Interior suggestion -->
+        <rect x="0" y="160" width="400" height="100" fill="#1a0f50" opacity="0.8"/>
+        <path d="M0 155 Q200 140 400 155 L400 175 Q200 160 0 175 Z" fill="#0e0830" opacity="0.7"/>
+        <!-- Steering wheel -->
+        <g transform="translate(140,195)">
+          <circle cx="0" cy="0" r="42" fill="none" stroke="#2a1b5e" stroke-width="10"/>
+          <circle cx="0" cy="0" r="42" fill="none" stroke="rgba(196,168,255,0.3)" stroke-width="1"/>
+          <line x1="0" y1="-32" x2="0" y2="-10" stroke="#2a1b5e" stroke-width="8" stroke-linecap="round"/>
+          <line x1="0" y1="32" x2="0" y2="10" stroke="#2a1b5e" stroke-width="8" stroke-linecap="round"/>
+          <line x1="-32" y1="0" x2="-10" y2="0" stroke="#2a1b5e" stroke-width="8" stroke-linecap="round"/>
+          <line x1="32" y1="0" x2="10" y2="0" stroke="#2a1b5e" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="10" fill="#1a1040" stroke="rgba(196,168,255,0.4)" stroke-width="1"/>
+          <path d="M-28 -28 A38 38 0 0 1 28 -28" fill="none" stroke="rgba(196,168,255,0.2)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- Two people heads -->
+        <!-- Person 1 -->
+        <ellipse cx="155" cy="100" rx="30" ry="35" fill="#2a1a0a"/>
+        <ellipse cx="155" cy="105" rx="26" ry="30" fill="url(#sk2)"/>
+        <ellipse cx="143" cy="98" rx="6" ry="5" fill="white"/><ellipse cx="167" cy="98" rx="6" ry="5" fill="white"/>
+        <ellipse cx="143" cy="99" rx="3.5" ry="3.5" fill="#1a0e05"/><ellipse cx="167" cy="99" rx="3.5" ry="3.5" fill="#1a0e05"/>
+        <path d="M147 116 Q155 122 163 116" fill="none" stroke="#c05030" stroke-width="2" stroke-linecap="round"/>
+        <!-- Person 2 -->
+        <ellipse cx="260" cy="95" rx="28" ry="32" fill="#5c3a1a"/>
+        <ellipse cx="260" cy="100" rx="24" ry="28" fill="url(#sk2)"/>
+        <ellipse cx="249" cy="93" rx="6" ry="5" fill="white"/><ellipse cx="270" cy="93" rx="6" ry="5" fill="white"/>
+        <ellipse cx="249" cy="94" rx="3.5" ry="3.5" fill="#2a3060"/><ellipse cx="270" cy="94" rx="3.5" ry="3.5" fill="#2a3060"/>
+        <path d="M252 110 Q260 116 268 110" fill="none" stroke="#c06045" stroke-width="2" stroke-linecap="round"/>
+        <!-- Glow -->
+        <ellipse cx="200" cy="160" rx="100" ry="30" fill="rgba(123,92,240,0.1)"/>
+      </svg>
+      <div class="ps-label">Studentské skupinky</div>
+    </div>
+
+    <div class="ps-item">
+      <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;"><defs><linearGradient id="pg3" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0e0830"/><stop offset="60%" stop-color="#1a3a8f"/><stop offset="100%" stop-color="#3b7dd8"/></linearGradient></defs>
+        <rect width="400" height="260" fill="url(#pg3)"/>
+        <!-- Winding road from above -->
+        <path d="M200 260 Q180 200 160 150 Q140 100 180 60 Q220 20 260 50 Q300 80 290 130 Q280 180 260 220" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="40"/>
+        <path d="M200 260 Q180 200 160 150 Q140 100 180 60 Q220 20 260 50 Q300 80 290 130 Q280 180 260 220" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="60"/>
+        <!-- Road surface -->
+        <path d="M195 260 Q176 200 156 150 Q136 100 176 60 Q216 20 256 50 Q296 80 286 130 Q276 180 256 220 L264 222 Q284 182 294 130 Q304 78 264 48 Q224 18 184 58 Q144 98 164 152 Q184 202 204 260 Z" fill="rgba(20,12,60,0.6)"/>
+        <!-- Dashes on road -->
+        <path d="M200 250 Q181 198 162 148" fill="none" stroke="rgba(255,220,80,0.5)" stroke-width="3" stroke-dasharray="12 10"/>
+        <!-- Small car on road -->
+        <g transform="translate(175,120) rotate(-30)">
+          <rect x="-10" y="-18" width="20" height="36" rx="5" fill="#c4a8ff" opacity="0.9"/>
+          <rect x="-8" y="-15" width="16" height="14" rx="3" fill="rgba(180,220,255,0.3)"/>
+          <ellipse cx="-8" cy="18" rx="6" ry="6" fill="#1a1040"/><ellipse cx="8" cy="18" rx="6" ry="6" fill="#1a1040"/>
+          <ellipse cx="-8" cy="-18" rx="6" ry="6" fill="#1a1040"/><ellipse cx="8" cy="-18" rx="6" ry="6" fill="#1a1040"/>
+        </g>
+        <!-- Horizon glow -->
+        <ellipse cx="200" cy="60" rx="120" ry="40" fill="rgba(59,125,216,0.2)"/>
+        <!-- Sun/moon -->
+        <circle cx="290" cy="45" r="22" fill="rgba(255,200,80,0.15)" stroke="rgba(255,200,80,0.3)" stroke-width="1"/>
+        <circle cx="290" cy="45" r="14" fill="rgba(255,200,80,0.25)"/>
+      </svg>
+      <div class="ps-label">Svoboda na silnici</div>
+    </div>
+
+    <div class="ps-item ps-wide">
+      <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;"><defs><linearGradient id="pg4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a1060"/><stop offset="50%" stop-color="#2d1b69"/><stop offset="100%" stop-color="#1a4fbf"/></linearGradient><linearGradient id="sk4" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f5c5a0"/><stop offset="100%" stop-color="#e8a882"/></linearGradient></defs>
+        <rect width="800" height="260" fill="url(#pg4)"/>
+        <!-- Dashboard wide -->
+        <path d="M0 155 Q400 135 800 155 L800 260 L0 260 Z" fill="#0e0830" opacity="0.85"/>
+        <path d="M0 150 Q400 130 800 150" stroke="rgba(196,168,255,0.15)" stroke-width="2" fill="none"/>
+        <!-- Speedo cluster -->
+        <circle cx="340" cy="185" r="30" fill="none" stroke="rgba(196,168,255,0.2)" stroke-width="2"/>
+        <circle cx="340" cy="185" r="22" fill="rgba(20,10,60,0.9)"/>
+        <text x="340" y="189" text-anchor="middle" fill="rgba(196,168,255,0.7)" font-size="10" font-family="sans-serif">60</text>
+        <line x1="340" y1="185" x2="352" y2="170" stroke="rgba(255,100,80,0.8)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="460" cy="182" r="24" fill="none" stroke="rgba(196,168,255,0.15)" stroke-width="1.5"/>
+        <circle cx="460" cy="182" r="17" fill="rgba(20,10,60,0.9)"/>
+        <!-- AC/display strip -->
+        <rect x="560" y="155" width="180" height="50" rx="8" fill="rgba(30,20,80,0.9)" stroke="rgba(196,168,255,0.1)" stroke-width="1"/>
+        <rect x="570" y="163" width="100" height="34" rx="5" fill="rgba(15,10,50,0.95)"/>
+        <text x="620" y="184" text-anchor="middle" fill="rgba(100,180,255,0.8)" font-size="13" font-family="monospace">03:14</text>
+        <!-- Gearshift -->
+        <rect x="390" y="200" width="20" height="50" rx="8" fill="#1a1040" stroke="rgba(196,168,255,0.2)" stroke-width="1"/>
+        <circle cx="400" cy="198" r="12" fill="#2a1b5e" stroke="rgba(196,168,255,0.3)" stroke-width="1"/>
+        <!-- Instructor (left) smiling -->
+        <g transform="translate(160,95)">
+          <ellipse cx="0" cy="0" rx="35" ry="40" fill="#2a1a0a"/>
+          <path d="M-34 15 Q-44 50 -40 80" fill="none" stroke="#2a1a0a" stroke-width="18" stroke-linecap="round"/>
+          <path d="M34 18 Q44 52 40 82" fill="none" stroke="#2a1a0a" stroke-width="15" stroke-linecap="round"/>
+          <ellipse cx="0" cy="4" rx="30" ry="34" fill="url(#sk4)"/>
+          <ellipse cx="-13" cy="-2" rx="7" ry="6" fill="white"/><ellipse cx="13" cy="-2" rx="7" ry="6" fill="white"/>
+          <ellipse cx="-12" cy="-1" rx="4" ry="4" fill="#3a2010"/><ellipse cx="14" cy="-1" rx="4" ry="4" fill="#3a2010"/>
+          <ellipse cx="-11" cy="-2" rx="2.5" ry="2.5" fill="#1a0e05"/><ellipse cx="15" cy="-2" rx="2.5" ry="2.5" fill="#1a0e05"/>
+          <circle cx="-9" cy="-4" r="1.2" fill="white"/><circle cx="17" cy="-4" r="1.2" fill="white"/>
+          <path d="M-16 14 Q0 24 16 14" fill="none" stroke="#c05030" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M-11 17 Q0 23 11 17" fill="white" opacity="0.6"/>
+          <path d="M-18 -10 Q-8 -16 2 -12" fill="none" stroke="#2a1a0a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M4 -12 Q13 -16 22 -12" fill="none" stroke="#2a1a0a" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="-36" cy="5" rx="6" ry="9" fill="url(#sk4)"/>
+          <circle cx="-37" cy="12" r="3" fill="rgba(196,168,255,0.8)"/>
+        </g>
+        <!-- Student (right) -->
+        <g transform="translate(620,90) rotate(5)">
+          <ellipse cx="0" cy="0" rx="32" ry="37" fill="#7a4a20"/>
+          <path d="M-30 14 Q-38 48 -35 75" fill="none" stroke="#7a4a20" stroke-width="16" stroke-linecap="round"/>
+          <path d="M30 16 Q38 50 35 78" fill="none" stroke="#7a4a20" stroke-width="14" stroke-linecap="round"/>
+          <ellipse cx="0" cy="3" rx="27" ry="31" fill="url(#sk4)"/>
+          <ellipse cx="-11" cy="-1" rx="6.5" ry="5.5" fill="white"/><ellipse cx="11" cy="-1" rx="6.5" ry="5.5" fill="white"/>
+          <ellipse cx="-13" cy="0" rx="4" ry="4" fill="#2a3060"/><ellipse cx="9" cy="0" rx="4" ry="4" fill="#2a3060"/>
+          <ellipse cx="-13" cy="0" rx="2.5" ry="2.5" fill="#0a0a20"/><ellipse cx="9" cy="0" rx="2.5" ry="2.5" fill="#0a0a20"/>
+          <circle cx="-11" cy="-2" r="1.2" fill="white"/><circle cx="11" cy="-2" r="1.2" fill="white"/>
+          <path d="M-13 14 Q0 22 13 14" fill="none" stroke="#c06045" stroke-width="2" stroke-linecap="round"/>
+          <path d="M-9 16 Q0 21 9 16" fill="white" opacity="0.55"/>
+          <path d="M-19 -9 Q-10 -14 -1 -10" fill="none" stroke="#5c3a10" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M1 -10 Q10 -14 19 -9" fill="none" stroke="#5c3a10" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="33" cy="4" rx="5" ry="8" fill="url(#sk4)"/>
+        </g>
+        <!-- Ambient glow -->
+        <ellipse cx="400" cy="155" rx="200" ry="40" fill="rgba(123,92,240,0.06)"/>
+      </svg>
+      <div class="ps-label">S lehkou nohou</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-header reveal">
+    <p class="section-label">Časté otázky</p>
+    <h2 class="section-title">Máš <em>otázku?</em></h2>
+  </div>
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Kolik mám pokusů na zkoušky?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Na testy z pravidel i na praktické jízdy máš celkem 3 pokusy. První zkouška a případné opravné zkoušky z testů jsou u nás zdarma.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Co zahrnuje cena balíčku?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Cena zahrnuje praktické jízdy, výuku teorie a první zkoušku. Poplatky magistrátu (700 Kč za první zkoušku) jsou hrazeny zvlášť přímo na pokladně magistrátu.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Jak fungují studentské skupinky?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Domluvte se 4–5 spolužáků ze stejné školy nebo kamarádů. Každý z vás dostane slevu 1 000 Kč a navíc si můžete operativně vzájemně zaskakovat na lekcích, aniž by vám hrozil poplatek za neomluvenou hodinu.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Mohu si jízdy kombinovat mezi Petrem a Míšou?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Ano! Kombinace instruktorů je skvělá možnost, jak získat dva různé pohledy. Každý přinese jiné benefity do tvé budoucnosti za volantem — stále s klidným a respektujícím přístupem.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Co když musím zrušit jízdu?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Jízdu je nutné omluvit nejpozději 24 hodin předem. Pokud se nedostavíš bez omluvy nebo omluvíš příliš pozdě, bude účtováno 800 Kč.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Děláte i kondiční jízdy pro firmy?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Ano, kondiční jízdy nabízíme jak jednotlivcům, tak firemním klientům. Cena je 1 600 Kč za 90 minut. Stačí nás kontaktovat a domluvíme se.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="section-header reveal">
+    <p class="section-label">Kontakt &amp; přihláška</p>
+    <h2 class="section-title">Řekni nám,<br><em>co potřebuješ.</em></h2>
+    <p class="section-desc">Ozvi se jakkoliv — zavoláme ti zpět a domluvíme se na dalším postupu.</p>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-ways">
+        <a href="tel:+420777888999" class="contact-item">
+          <div class="contact-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          +420 777 888 999
+        </a>
+        <a href="https://wa.me/" class="contact-item">
+          <div class="contact-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          WhatsApp
+        </a>
+        <a href="/cdn-cgi/l/email-protection#167f7870795677636279657d797a773b7a737e7d7778797e7738756c" class="contact-item">
+          <div class="contact-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <span class="__cf_email__" data-cfemail="c7aea9a1a887a6b2b3a8b4aca8aba6eaaba2afaca6a9a8afa6e9a4bd">[email&#160;protected]</span>
+        </a>
+        <a href="#" class="contact-item">
+          <div class="contact-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+          Instagram
+        </a>
+        <a href="#" class="contact-item">
+          <div class="contact-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          Brno
+        </a>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Křestní jméno *</label>
+          <input type="text" placeholder="Jana" required>
+        </div>
+        <div class="form-field">
+          <label>Příjmení *</label>
+          <input type="text" placeholder="Nováková" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>E-mail *</label>
+          <input type="email" placeholder="jana@email.cz" required>
+        </div>
+        <div class="form-field">
+          <label>Telefon *</label>
+          <input type="tel" placeholder="+420 xxx xxx xxx" required>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Co bys ráda/rád?</label>
+        <select>
+          <option value="">— vyber možnost —</option>
+          <option>Výcvik pro získání řidičského oprávnění (B)</option>
+          <option>Výcvik L17 (od 17 let)</option>
+          <option>Kondiční jízdy</option>
+          <option>Vrácení řidičského průkazu</option>
+          <option>Rozšíření stávajícího oprávnění</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Zpráva (nepovinné)</label>
+        <textarea placeholder="Napiš nám cokoli dalšího…"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Odeslat přihlášku →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Autoškola Lehká noha · Stejskal</div>
+  <div class="footer-copy">© 2025 · Brno · Naučíme tě řídit v klidu.</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Staggered reveals for siblings
+  document.querySelectorAll('.why-grid, .team-grid, .packages-grid, .process-steps, .fees-grid').forEach(parent => {
+    parent.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.1) + 's';
+    });
+  });
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    document.querySelectorAll('.faq-item.open').forEach(openItem => {
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ Přihláška odeslána!';
+    btn.style.background = 'linear-gradient(135deg, #2E9C6A, #1A7A50)';
+    btn.disabled = true;
+  }
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(28, 20, 70, 0.97)';
+    } else {
+      nav.style.background = 'rgba(45, 27, 105, 0.85)';
+    }
+  });
+</script>
+</body>
+</html>
