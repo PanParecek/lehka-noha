@@ -384,9 +384,9 @@
 
   .why-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
-    max-width: 1100px;
+    width: 100%;
   }
 
   .why-card {
@@ -497,9 +497,9 @@
 
   .packages-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
-    max-width: 1200px;
+    width: 100%;
     align-items: start;
   }
 
@@ -755,9 +755,9 @@
 
   .process-steps {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(5, 1fr);
     gap: 0;
-    max-width: 1100px;
+    width: 100%;
     position: relative;
   }
   .process-steps::before {
@@ -805,10 +805,21 @@
   /* ─── FAQ ─── */
   .faq {
     background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .faq .section-header {
+    text-align: center;
+    width: 100%;
+    max-width: 720px;
   }
 
   .faq-list {
     max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -865,16 +876,26 @@
     font-weight: 300;
   }
 
-  /* ─── PRICES INFO ─── */
   .fees {
     background: var(--soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .fees .section-header {
+    text-align: center;
+    width: 100%;
+    max-width: 860px;
   }
 
   .fees-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 2rem;
     max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
   }
 
   .fees-card {
@@ -1101,6 +1122,8 @@
     .hero-stats-inline { margin-top: 2rem; }
     .process-steps::before { display: none; }
     .process-steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .packages-grid { grid-template-columns: 1fr 1fr; }
     .condi-price { text-align: left; }
   }
 
@@ -1108,6 +1131,8 @@
     .nav-links { display: none; }
     .form-row { grid-template-columns: 1fr; }
     .process-steps { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .packages-grid { grid-template-columns: 1fr; }
   }
 
   /* ─── TEAM CARDS WITH PHOTOS ─── */
